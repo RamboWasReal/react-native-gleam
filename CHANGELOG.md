@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- iOS: ship a `Package.swift` so apps that use Swift Package Manager (the default for new React Native 0.89 projects) can autolink the library. CocoaPods is still supported.
+
 ### Changed
 
 - Update the development environment and example app to React Native 0.89.1, Node 24 LTS, Yarn 4.19.0, TypeScript 6.0, and React Native Builder Bob 0.44. The iOS example uses CocoaPods.
