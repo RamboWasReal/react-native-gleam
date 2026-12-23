@@ -243,11 +243,11 @@ function GleamViewComponent({
       <GleamContext.Provider value={contextValue}>
         <View
           ref={nativeRef}
+          {...viewProps}
           accessibilityState={gleamAccessibilityState(
             isLoading,
             viewProps.accessibilityState
           )}
-          {...viewProps}
         >
           {children}
         </View>

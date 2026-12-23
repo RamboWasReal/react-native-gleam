@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   AccessibilityInfo,
   FlatList,
+  Platform,
+  PlatformColor,
   StyleSheet,
   Text,
   Pressable,
@@ -21,6 +23,17 @@ const COLOR_PRESETS = [
   { label: 'Blue', base: '#D4E6F1', highlight: '#EBF5FB' },
   { label: 'Warm', base: '#F5E6D3', highlight: '#FDF2E9' },
   { label: 'Purple', base: '#E8DAEF', highlight: '#F4ECF7' },
+  {
+    label: 'System',
+    base: Platform.select({
+      ios: PlatformColor('systemGray4'),
+      default: PlatformColor('@android:color/darker_gray'),
+    }),
+    highlight: Platform.select({
+      ios: PlatformColor('systemGray6'),
+      default: PlatformColor('@android:color/background_light'),
+    }),
+  },
 ];
 
 const RECYCLE_ITEMS = Array.from({ length: 40 }, (_, index) => ({

@@ -4,6 +4,6 @@ export declare const gleamStyles: Readonly<{
         opacity: number;
     };
 }>;
-export declare function resolveBaseColor(baseColor?: ColorValue): string;
+export declare function resolveBaseColor(baseColor?: ColorValue): ColorValue;
 export declare function gleamAccessibilityState(loading: boolean | undefined, existing?: AccessibilityState | null): AccessibilityState | undefined;
 //# sourceMappingURL=gleamAccessibility.d.ts.map

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import { PlatformColor, StyleSheet, Text, View } from 'react-native';
 import { act, render, screen } from '@testing-library/react-native';
 import { GleamView, GleamDirection, GleamTransition } from '../index';
 
@@ -1163,6 +1163,22 @@ describe('accessibility', () => {
     expect(getNativeProps().accessibilityState).toEqual({ busy: true });
   });
 
+  it('merges busy into a custom accessibilityState in Line mode', () => {
+    render(
+      <GleamView
+        testID="gleam"
+        loading={true}
+        accessibilityState={{ disabled: true }}
+      >
+        <GleamView.Line />
+      </GleamView>
+    );
+    expect(screen.getByTestId('gleam').props.accessibilityState).toEqual({
+      disabled: true,
+      busy: true,
+    });
+  });
+
   it('preserves existing accessibilityState while loading', () => {
     render(
       <GleamView
@@ -1216,6 +1232,16 @@ describe('reduce motion', () => {
         expect.objectContaining({ backgroundColor: '#ABCDEF' }),
       ])
     );
+  });
+
+  it('keeps a PlatformColor baseColor in the static skeleton', () => {
+    mockUseReduceMotion.mockReturnValue(true);
+    const baseColor = PlatformColor('systemGray5');
+    render(<GleamView testID="gleam" loading={true} baseColor={baseColor} />);
+    expect(
+      StyleSheet.flatten(screen.getByTestId('gleam').props.style)
+        .backgroundColor
+    ).toEqual(baseColor);
   });
 
   it('uses native shimmer again when reduce motion is disabled', () => {

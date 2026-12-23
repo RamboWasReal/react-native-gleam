@@ -213,6 +213,15 @@ static void _unregisterView(GleamView *view) {
     }
 }
 
+- (void)traitCollectionDidChange:(UITraitCollection *)previousTraitCollection
+{
+    [super traitCollectionDidChange:previousTraitCollection];
+    // CGColors are static snapshots — re-resolve PlatformColor/DynamicColorIOS.
+    if ([self.traitCollection hasDifferentColorAppearanceComparedToTraitCollection:previousTraitCollection]) {
+        [self _updateShimmerColors];
+    }
+}
+
 - (void)removeFromSuperview
 {
     [self _unregisterClock];
@@ -536,6 +545,15 @@ static void _unregisterView(GleamView *view) {
 }
 
 - (void)_updateShimmerColors
+{
+    // Dynamic colors resolve against the current trait collection, which is not
+    // guaranteed to be this view's outside of UIKit callbacks.
+    [self.traitCollection performAsCurrentTraitCollection:^{
+        [self _applyResolvedShimmerColors];
+    }];
+}
+
+- (void)_applyResolvedShimmerColors
 {
     UIColor *effectiveHighlight = _highlightColor;
     if (_intensity < 1.0) {

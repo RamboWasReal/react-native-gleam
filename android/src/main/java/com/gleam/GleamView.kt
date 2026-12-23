@@ -208,9 +208,11 @@ class GleamView(context: Context) : ReactViewGroup(context) {
     }
 
     /** Called by SharedClock every frame with current timestamp */
-    internal var frameTimeMs: Float = 0f
+    // Double, not Float: a Float loses millisecond precision after a few hours
+    // of uptime, which makes the shimmer visibly stutter after a few days.
+    private var frameTimeMs: Double = 0.0
 
-    internal fun onFrame(timeMs: Float) {
+    internal fun onFrame(timeMs: Double) {
         frameTimeMs = timeMs
         invalidate()
     }
@@ -220,8 +222,8 @@ class GleamView(context: Context) : ReactViewGroup(context) {
     }
 
     private fun computeProgress(): Float {
-        val timeMs = if (frameTimeMs > 0f) frameTimeMs else SystemClock.uptimeMillis().toFloat()
-        val effectiveTime = (timeMs - delay).coerceAtLeast(0f)
+        val timeMs = if (frameTimeMs > 0.0) frameTimeMs else SystemClock.uptimeMillis().toDouble()
+        val effectiveTime = (timeMs - delay).coerceAtLeast(0.0)
         val rawProgress = (effectiveTime % speed) / speed
         return ((cos((rawProgress + 1.0) * PI) / 2.0) + 0.5).toFloat()
     }
@@ -452,7 +454,7 @@ class GleamView(context: Context) : ReactViewGroup(context) {
 
         private fun start() {
             frameCallback = Choreographer.FrameCallback { frameTimeNanos ->
-                val timeMs = frameTimeNanos / 1_000_000f
+                val timeMs = frameTimeNanos / 1_000_000.0
                 val snapshot = views.toList()
                 for (i in snapshot.indices.reversed()) {
                     snapshot[i].onFrame(timeMs)
