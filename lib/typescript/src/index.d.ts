@@ -1,9 +1,9 @@
 import React from 'react';
 import { View } from 'react-native';
 import { type NativeProps } from './GleamViewNativeComponent';
-import { GleamLine } from './GleamLine';
+import { GleamLine } from './GleamLine.js';
 export type { NativeProps } from './GleamViewNativeComponent';
-export type { GleamLineProps } from './GleamLine';
+export type { GleamLineProps } from './GleamLine.js';
 /**
  * Props accepted by GleamView, including ref (React 19 ref-as-prop).
  * Use this type instead of `ComponentProps<typeof GleamView>` for

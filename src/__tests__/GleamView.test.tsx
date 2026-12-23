@@ -1,6 +1,6 @@
 import React from 'react';
 import { PlatformColor, StyleSheet, Text, View } from 'react-native';
-import { act, render, screen } from '@testing-library/react-native';
+import { render, screen } from '@testing-library/react-native';
 import { GleamView, GleamDirection, GleamTransition } from '../index';
 
 jest.mock('../useReduceMotion', () => ({
@@ -34,49 +34,49 @@ function getNativeProps() {
 // Default props
 // ---------------------------------------------------------------------------
 describe('default props', () => {
-  it('passes loading=true by default', () => {
-    render(<GleamView testID="gleam" />);
+  it('passes loading=true by default', async () => {
+    await render(<GleamView testID="gleam" />);
     // codegen WithDefault: undefined means native uses default (true)
     expect(getNativeProps().loading).toBeUndefined();
   });
 
-  it('passes speed=undefined (native default 1000)', () => {
-    render(<GleamView testID="gleam" />);
+  it('passes speed=undefined (native default 1000)', async () => {
+    await render(<GleamView testID="gleam" />);
     expect(getNativeProps().speed).toBeUndefined();
   });
 
-  it('passes direction=undefined (native default ltr)', () => {
-    render(<GleamView testID="gleam" />);
+  it('passes direction=undefined (native default ltr)', async () => {
+    await render(<GleamView testID="gleam" />);
     expect(getNativeProps().direction).toBeUndefined();
   });
 
-  it('passes delay=undefined (native default 0)', () => {
-    render(<GleamView testID="gleam" />);
+  it('passes delay=undefined (native default 0)', async () => {
+    await render(<GleamView testID="gleam" />);
     expect(getNativeProps().delay).toBeUndefined();
   });
 
-  it('passes transitionDuration=undefined (native default 300)', () => {
-    render(<GleamView testID="gleam" />);
+  it('passes transitionDuration=undefined (native default 300)', async () => {
+    await render(<GleamView testID="gleam" />);
     expect(getNativeProps().transitionDuration).toBeUndefined();
   });
 
-  it('passes intensity=undefined (native default 1)', () => {
-    render(<GleamView testID="gleam" />);
+  it('passes intensity=undefined (native default 1)', async () => {
+    await render(<GleamView testID="gleam" />);
     expect(getNativeProps().intensity).toBeUndefined();
   });
 
-  it('passes baseColor=undefined (native default #E0E0E0)', () => {
-    render(<GleamView testID="gleam" />);
+  it('passes baseColor=undefined (native default #E0E0E0)', async () => {
+    await render(<GleamView testID="gleam" />);
     expect(getNativeProps().baseColor).toBeUndefined();
   });
 
-  it('passes highlightColor=undefined (native default #F5F5F5)', () => {
-    render(<GleamView testID="gleam" />);
+  it('passes highlightColor=undefined (native default #F5F5F5)', async () => {
+    await render(<GleamView testID="gleam" />);
     expect(getNativeProps().highlightColor).toBeUndefined();
   });
 
-  it('passes onTransitionEnd=undefined by default', () => {
-    render(<GleamView testID="gleam" />);
+  it('passes onTransitionEnd=undefined by default', async () => {
+    await render(<GleamView testID="gleam" />);
     expect(getNativeProps().onTransitionEnd).toBeUndefined();
   });
 });
@@ -85,53 +85,53 @@ describe('default props', () => {
 // Explicit prop values
 // ---------------------------------------------------------------------------
 describe('explicit prop values', () => {
-  it('passes loading=false when set', () => {
-    render(<GleamView testID="gleam" loading={false} />);
+  it('passes loading=false when set', async () => {
+    await render(<GleamView testID="gleam" loading={false} />);
     expect(getNativeProps().loading).toBe(false);
   });
 
-  it('passes loading=true when set explicitly', () => {
-    render(<GleamView testID="gleam" loading={true} />);
+  it('passes loading=true when set explicitly', async () => {
+    await render(<GleamView testID="gleam" loading={true} />);
     expect(getNativeProps().loading).toBe(true);
   });
 
-  it('passes speed value', () => {
-    render(<GleamView testID="gleam" speed={600} />);
+  it('passes speed value', async () => {
+    await render(<GleamView testID="gleam" speed={600} />);
     expect(getNativeProps().speed).toBe(600);
   });
 
-  it('passes delay value', () => {
-    render(<GleamView testID="gleam" delay={150} />);
+  it('passes delay value', async () => {
+    await render(<GleamView testID="gleam" delay={150} />);
     expect(getNativeProps().delay).toBe(150);
   });
 
-  it('passes transitionDuration value', () => {
-    render(<GleamView testID="gleam" transitionDuration={800} />);
+  it('passes transitionDuration value', async () => {
+    await render(<GleamView testID="gleam" transitionDuration={800} />);
     expect(getNativeProps().transitionDuration).toBe(800);
   });
 
-  it('passes transitionDuration=0 for instant transition', () => {
-    render(<GleamView testID="gleam" transitionDuration={0} />);
+  it('passes transitionDuration=0 for instant transition', async () => {
+    await render(<GleamView testID="gleam" transitionDuration={0} />);
     expect(getNativeProps().transitionDuration).toBe(0);
   });
 
-  it('passes intensity value', () => {
-    render(<GleamView testID="gleam" intensity={0.5} />);
+  it('passes intensity value', async () => {
+    await render(<GleamView testID="gleam" intensity={0.5} />);
     expect(getNativeProps().intensity).toBe(0.5);
   });
 
-  it('passes intensity=0 for no highlight', () => {
-    render(<GleamView testID="gleam" intensity={0} />);
+  it('passes intensity=0 for no highlight', async () => {
+    await render(<GleamView testID="gleam" intensity={0} />);
     expect(getNativeProps().intensity).toBe(0);
   });
 
-  it('passes baseColor', () => {
-    render(<GleamView testID="gleam" baseColor="#D4E6F1" />);
+  it('passes baseColor', async () => {
+    await render(<GleamView testID="gleam" baseColor="#D4E6F1" />);
     expect(getNativeProps().baseColor).toBe('#D4E6F1');
   });
 
-  it('passes highlightColor', () => {
-    render(<GleamView testID="gleam" highlightColor="#EBF5FB" />);
+  it('passes highlightColor', async () => {
+    await render(<GleamView testID="gleam" highlightColor="#EBF5FB" />);
     expect(getNativeProps().highlightColor).toBe('#EBF5FB');
   });
 });
@@ -140,18 +140,18 @@ describe('explicit prop values', () => {
 // Direction prop
 // ---------------------------------------------------------------------------
 describe('direction prop', () => {
-  it('passes direction=ltr as string', () => {
-    render(<GleamView testID="gleam" direction="ltr" />);
+  it('passes direction=ltr as string', async () => {
+    await render(<GleamView testID="gleam" direction="ltr" />);
     expect(getNativeProps().direction).toBe('ltr');
   });
 
-  it('passes direction=rtl as string', () => {
-    render(<GleamView testID="gleam" direction="rtl" />);
+  it('passes direction=rtl as string', async () => {
+    await render(<GleamView testID="gleam" direction="rtl" />);
     expect(getNativeProps().direction).toBe('rtl');
   });
 
-  it('passes direction=ttb as string', () => {
-    render(<GleamView testID="gleam" direction="ttb" />);
+  it('passes direction=ttb as string', async () => {
+    await render(<GleamView testID="gleam" direction="ttb" />);
     expect(getNativeProps().direction).toBe('ttb');
   });
 });
@@ -172,8 +172,10 @@ describe('GleamDirection enum', () => {
     expect(GleamDirection.TopToBottom).toBe('ttb');
   });
 
-  it('works as direction prop value', () => {
-    render(<GleamView testID="gleam" direction={GleamDirection.RightToLeft} />);
+  it('works as direction prop value', async () => {
+    await render(
+      <GleamView testID="gleam" direction={GleamDirection.RightToLeft} />
+    );
     expect(getNativeProps().direction).toBe('rtl');
   });
 
@@ -200,8 +202,8 @@ describe('GleamTransition enum', () => {
     expect(GleamTransition.Collapse).toBe('collapse');
   });
 
-  it('works as transitionType prop value', () => {
-    render(
+  it('works as transitionType prop value', async () => {
+    await render(
       <GleamView testID="gleam" transitionType={GleamTransition.Shrink} />
     );
     expect(getNativeProps().transitionType).toBe('shrink');
@@ -220,18 +222,18 @@ describe('GleamTransition enum', () => {
 // transitionType prop
 // ---------------------------------------------------------------------------
 describe('transitionType prop', () => {
-  it('passes fade string', () => {
-    render(<GleamView testID="gleam" transitionType="fade" />);
+  it('passes fade string', async () => {
+    await render(<GleamView testID="gleam" transitionType="fade" />);
     expect(getNativeProps().transitionType).toBe('fade');
   });
 
-  it('passes shrink string', () => {
-    render(<GleamView testID="gleam" transitionType="shrink" />);
+  it('passes shrink string', async () => {
+    await render(<GleamView testID="gleam" transitionType="shrink" />);
     expect(getNativeProps().transitionType).toBe('shrink');
   });
 
-  it('passes collapse string', () => {
-    render(<GleamView testID="gleam" transitionType="collapse" />);
+  it('passes collapse string', async () => {
+    await render(<GleamView testID="gleam" transitionType="collapse" />);
     expect(getNativeProps().transitionType).toBe('collapse');
   });
 });
@@ -240,18 +242,18 @@ describe('transitionType prop', () => {
 // Intensity prop
 // ---------------------------------------------------------------------------
 describe('intensity prop', () => {
-  it('passes full intensity', () => {
-    render(<GleamView testID="gleam" intensity={1} />);
+  it('passes full intensity', async () => {
+    await render(<GleamView testID="gleam" intensity={1} />);
     expect(getNativeProps().intensity).toBe(1);
   });
 
-  it('passes subtle intensity', () => {
-    render(<GleamView testID="gleam" intensity={0.3} />);
+  it('passes subtle intensity', async () => {
+    await render(<GleamView testID="gleam" intensity={0.3} />);
     expect(getNativeProps().intensity).toBe(0.3);
   });
 
-  it('passes zero intensity', () => {
-    render(<GleamView testID="gleam" intensity={0} />);
+  it('passes zero intensity', async () => {
+    await render(<GleamView testID="gleam" intensity={0} />);
     expect(getNativeProps().intensity).toBe(0);
   });
 });
@@ -260,21 +262,21 @@ describe('intensity prop', () => {
 // onTransitionEnd callback
 // ---------------------------------------------------------------------------
 describe('onTransitionEnd', () => {
-  it('passes callback as prop', () => {
+  it('passes callback as prop', async () => {
     const handler = jest.fn();
-    render(<GleamView testID="gleam" onTransitionEnd={handler} />);
+    await render(<GleamView testID="gleam" onTransitionEnd={handler} />);
     expect(getNativeProps().onTransitionEnd).toBeDefined();
   });
 
-  it('invokes onTransitionEnd when the native event fires', () => {
+  it('invokes onTransitionEnd when the native event fires', async () => {
     const handler = jest.fn();
-    render(<GleamView testID="gleam" onTransitionEnd={handler} />);
+    await render(<GleamView testID="gleam" onTransitionEnd={handler} />);
     getNativeProps().onTransitionEnd({ nativeEvent: { finished: true } });
     expect(handler).toHaveBeenCalledWith({ nativeEvent: { finished: true } });
   });
 
-  it('does not pass callback when not provided', () => {
-    render(<GleamView testID="gleam" />);
+  it('does not pass callback when not provided', async () => {
+    await render(<GleamView testID="gleam" />);
     expect(getNativeProps().onTransitionEnd).toBeUndefined();
   });
 });
@@ -283,8 +285,8 @@ describe('onTransitionEnd', () => {
 // Children and style
 // ---------------------------------------------------------------------------
 describe('children and style', () => {
-  it('renders children', () => {
-    render(
+  it('renders children', async () => {
+    await render(
       <GleamView testID="gleam">
         <Text>Hello</Text>
       </GleamView>
@@ -292,8 +294,8 @@ describe('children and style', () => {
     expect(screen.getByText('Hello')).toBeTruthy();
   });
 
-  it('passes style through', () => {
-    render(
+  it('passes style through', async () => {
+    await render(
       <GleamView
         testID="gleam"
         style={{ width: 200, height: 80, borderRadius: 12 }}
@@ -309,8 +311,8 @@ describe('children and style', () => {
     );
   });
 
-  it('renders multiple children', () => {
-    render(
+  it('renders multiple children', async () => {
+    await render(
       <GleamView testID="gleam">
         <Text>First</Text>
         <Text>Second</Text>
@@ -325,15 +327,15 @@ describe('children and style', () => {
 // Ref forwarding (React 19 ref-as-prop)
 // ---------------------------------------------------------------------------
 describe('ref forwarding', () => {
-  it('forwards ref in standalone mode', () => {
+  it('forwards ref in standalone mode', async () => {
     const ref = jest.fn();
-    render(<GleamView ref={ref} testID="gleam" />);
+    await render(<GleamView ref={ref} testID="gleam" />);
     expect(ref).toHaveBeenCalled();
   });
 
-  it('forwards ref in Line mode (plain View)', () => {
+  it('forwards ref in Line mode (plain View)', async () => {
     const ref = jest.fn();
-    render(
+    await render(
       <GleamView ref={ref} testID="parent" loading={true}>
         <GleamView.Line testID="line">
           <Text>Content</Text>
@@ -348,9 +350,9 @@ describe('ref forwarding', () => {
 // Combined props (realistic usage)
 // ---------------------------------------------------------------------------
 describe('combined props', () => {
-  it('passes all props together', () => {
+  it('passes all props together', async () => {
     const onEnd = jest.fn();
-    render(
+    await render(
       <GleamView
         testID="gleam"
         loading={true}
@@ -380,8 +382,8 @@ describe('combined props', () => {
     expect(screen.getByText('Content')).toBeTruthy();
   });
 
-  it('passes enum direction with all other props', () => {
-    render(
+  it('passes enum direction with all other props', async () => {
+    await render(
       <GleamView
         testID="gleam"
         loading={false}
@@ -403,8 +405,8 @@ describe('combined props', () => {
     expect(props.intensity).toBe(0.5);
   });
 
-  it('works as skeleton placeholder pattern', () => {
-    render(
+  it('works as skeleton placeholder pattern', async () => {
+    await render(
       <GleamView
         testID="gleam"
         loading={true}
@@ -421,8 +423,8 @@ describe('combined props', () => {
     );
   });
 
-  it('works as staggered list pattern', () => {
-    render(
+  it('works as staggered list pattern', async () => {
+    await render(
       <>
         <GleamView testID="gleam" loading delay={0} style={{ height: 50 }} />
         <GleamView loading delay={150} style={{ height: 50 }} />
@@ -437,8 +439,8 @@ describe('combined props', () => {
 // GleamView.Line — inherits shimmer props from parent
 // ---------------------------------------------------------------------------
 describe('GleamView.Line', () => {
-  it('renders children inside a parent GleamView', () => {
-    render(
+  it('renders children inside a parent GleamView', async () => {
+    await render(
       <GleamView loading={true}>
         <GleamView.Line testID="line">
           <Text>Line content</Text>
@@ -448,8 +450,8 @@ describe('GleamView.Line', () => {
     expect(screen.getByText('Line content')).toBeTruthy();
   });
 
-  it('inherits loading from parent', () => {
-    render(
+  it('inherits loading from parent', async () => {
+    await render(
       <GleamView loading={true}>
         <GleamView.Line testID="line">
           <Text>Content</Text>
@@ -459,8 +461,8 @@ describe('GleamView.Line', () => {
     expect(screen.getByTestId('line').props.loading).toBe(true);
   });
 
-  it('inherits shimmer props from parent', () => {
-    render(
+  it('inherits shimmer props from parent', async () => {
+    await render(
       <GleamView
         loading={true}
         speed={800}
@@ -487,8 +489,8 @@ describe('GleamView.Line', () => {
     expect(props.highlightColor).toBe('#EBF5FB');
   });
 
-  it('uses its own delay instead of parent', () => {
-    render(
+  it('uses its own delay instead of parent', async () => {
+    await render(
       <GleamView loading={true} delay={999}>
         <GleamView.Line testID="line" delay={200}>
           <Text>Content</Text>
@@ -498,8 +500,8 @@ describe('GleamView.Line', () => {
     expect(screen.getByTestId('line').props.delay).toBe(200);
   });
 
-  it('passes delay=undefined by default (not inherited)', () => {
-    render(
+  it('passes delay=undefined by default (not inherited)', async () => {
+    await render(
       <GleamView loading={true} delay={500}>
         <GleamView.Line testID="line">
           <Text>Content</Text>
@@ -509,8 +511,8 @@ describe('GleamView.Line', () => {
     expect(screen.getByTestId('line').props.delay).toBeUndefined();
   });
 
-  it('passes style to the native component', () => {
-    render(
+  it('passes style to the native component', async () => {
+    await render(
       <GleamView loading={true}>
         <GleamView.Line testID="line" style={{ height: 20, borderRadius: 4 }}>
           <Text>Content</Text>
@@ -522,8 +524,8 @@ describe('GleamView.Line', () => {
     );
   });
 
-  it('passes accessibility props to the native component', () => {
-    render(
+  it('passes accessibility props to the native component', async () => {
+    await render(
       <GleamView loading={true}>
         <GleamView.Line
           testID="line"
@@ -539,9 +541,9 @@ describe('GleamView.Line', () => {
     expect(props.accessibilityRole).toBe('text');
   });
 
-  it('passes onTransitionEnd to the native component', () => {
+  it('passes onTransitionEnd to the native component', async () => {
     const handler = jest.fn();
-    render(
+    await render(
       <GleamView loading={true}>
         <GleamView.Line testID="line" onTransitionEnd={handler}>
           <Text>Content</Text>
@@ -551,8 +553,8 @@ describe('GleamView.Line', () => {
     expect(screen.getByTestId('line').props.onTransitionEnd).toBeDefined();
   });
 
-  it('renders multiple lines', () => {
-    render(
+  it('renders multiple lines', async () => {
+    await render(
       <GleamView loading={true}>
         <GleamView.Line testID="line1">
           <Text>Title</Text>
@@ -573,8 +575,8 @@ describe('GleamView.Line', () => {
     expect(screen.getByText('Body')).toBeTruthy();
   });
 
-  it('parent becomes a plain View when Lines are present', () => {
-    render(
+  it('parent becomes a plain View when Lines are present', async () => {
+    await render(
       <GleamView testID="parent" loading={true}>
         <GleamView.Line testID="line">
           <Text>Content</Text>
@@ -587,8 +589,8 @@ describe('GleamView.Line', () => {
     expect(parent.props.speed).toBeUndefined();
   });
 
-  it('detects Lines wrapped in a fragment', () => {
-    render(
+  it('detects Lines wrapped in a fragment', async () => {
+    await render(
       <GleamView testID="parent" loading={true}>
         <>
           <GleamView.Line testID="line">
@@ -604,7 +606,7 @@ describe('GleamView.Line', () => {
   });
 
   it('reverts to native GleamView when all Lines unmount', async () => {
-    const { rerender } = render(
+    const { rerender } = await render(
       <GleamView testID="parent" loading={true}>
         <GleamView.Line testID="line">
           <Text>Content</Text>
@@ -616,13 +618,11 @@ describe('GleamView.Line', () => {
 
     // Re-render without Lines → parent should be native GleamView again
     // Flush queueMicrotask used by registerLine cleanup
-    await act(async () => {
-      rerender(
-        <GleamView testID="parent" loading={true}>
-          <Text>No lines</Text>
-        </GleamView>
-      );
-    });
+    await rerender(
+      <GleamView testID="parent" loading={true}>
+        <Text>No lines</Text>
+      </GleamView>
+    );
     expect(screen.getByTestId('parent').props.loading).toBe(true);
   });
 
@@ -630,7 +630,7 @@ describe('GleamView.Line', () => {
     // Regression test for the queueMicrotask fix: when an old Line unmounts
     // and a new Line mounts in the same React commit, the cleanup of the old
     // Line should NOT flip hasLines to false before the new Line registers.
-    const { rerender } = render(
+    const { rerender } = await render(
       <GleamView testID="parent" loading={true}>
         <GleamView.Line key="a" testID="lineA">
           <Text>A</Text>
@@ -642,15 +642,13 @@ describe('GleamView.Line', () => {
     // Swap Line A for Line B in a single rerender (same batch).
     // Without queueMicrotask, Line A's cleanup would setHasLines(false)
     // before Line B's useLayoutEffect calls registerLine.
-    await act(async () => {
-      rerender(
-        <GleamView testID="parent" loading={true}>
-          <GleamView.Line key="b" testID="lineB">
-            <Text>B</Text>
-          </GleamView.Line>
-        </GleamView>
-      );
-    });
+    await rerender(
+      <GleamView testID="parent" loading={true}>
+        <GleamView.Line key="b" testID="lineB">
+          <Text>B</Text>
+        </GleamView.Line>
+      </GleamView>
+    );
 
     // Parent must still be in Line mode (plain View, no loading prop)
     expect(screen.getByTestId('parent').props.loading).toBeUndefined();
@@ -658,8 +656,8 @@ describe('GleamView.Line', () => {
     expect(screen.getByTestId('lineB')).toBeTruthy();
   });
 
-  it('staggered lines with individual delays', () => {
-    render(
+  it('staggered lines with individual delays', async () => {
+    await render(
       <GleamView loading={true} speed={800} baseColor="#D4E6F1">
         <GleamView.Line testID="line1" delay={0}>
           <Text>First</Text>
@@ -685,8 +683,8 @@ describe('GleamView.Line', () => {
 // GleamView.Line — dynamic state transitions
 // ---------------------------------------------------------------------------
 describe('GleamView.Line state transitions', () => {
-  it('Lines update when parent props change', () => {
-    const { rerender } = render(
+  it('Lines update when parent props change', async () => {
+    const { rerender } = await render(
       <GleamView loading={true} speed={800}>
         <GleamView.Line testID="line">
           <Text>Content</Text>
@@ -695,7 +693,7 @@ describe('GleamView.Line state transitions', () => {
     );
     expect(screen.getByTestId('line').props.speed).toBe(800);
 
-    rerender(
+    await rerender(
       <GleamView loading={false} speed={1200}>
         <GleamView.Line testID="line">
           <Text>Content</Text>
@@ -706,15 +704,15 @@ describe('GleamView.Line state transitions', () => {
     expect(screen.getByTestId('line').props.speed).toBe(1200);
   });
 
-  it('switches to plain View when Lines are added dynamically', () => {
-    const { rerender } = render(
+  it('switches to plain View when Lines are added dynamically', async () => {
+    const { rerender } = await render(
       <GleamView testID="parent" loading={true}>
         <Text>Normal content</Text>
       </GleamView>
     );
     expect(screen.getByTestId('parent').props.loading).toBe(true);
 
-    rerender(
+    await rerender(
       <GleamView testID="parent" loading={true}>
         <GleamView.Line testID="line">
           <Text>Line content</Text>
@@ -726,7 +724,7 @@ describe('GleamView.Line state transitions', () => {
   });
 
   it('stays in Line mode until all Lines are removed', async () => {
-    const { rerender } = render(
+    const { rerender } = await render(
       <GleamView testID="parent" loading={true}>
         <GleamView.Line testID="line1">
           <Text>A</Text>
@@ -739,25 +737,21 @@ describe('GleamView.Line state transitions', () => {
     expect(screen.getByTestId('parent').props.loading).toBeUndefined();
 
     // Remove one Line — should still be in Line mode
-    await act(async () => {
-      rerender(
-        <GleamView testID="parent" loading={true}>
-          <GleamView.Line testID="line1">
-            <Text>A</Text>
-          </GleamView.Line>
-        </GleamView>
-      );
-    });
+    await rerender(
+      <GleamView testID="parent" loading={true}>
+        <GleamView.Line testID="line1">
+          <Text>A</Text>
+        </GleamView.Line>
+      </GleamView>
+    );
     expect(screen.getByTestId('parent').props.loading).toBeUndefined();
 
     // Remove last Line — should revert to native
-    await act(async () => {
-      rerender(
-        <GleamView testID="parent" loading={true}>
-          <Text>No lines</Text>
-        </GleamView>
-      );
-    });
+    await rerender(
+      <GleamView testID="parent" loading={true}>
+        <Text>No lines</Text>
+      </GleamView>
+    );
     expect(screen.getByTestId('parent').props.loading).toBe(true);
   });
 });
@@ -766,8 +760,8 @@ describe('GleamView.Line state transitions', () => {
 // GleamView.Line — child detection edge cases
 // ---------------------------------------------------------------------------
 describe('GleamView.Line child detection', () => {
-  it('detects Lines in deeply nested fragments', () => {
-    render(
+  it('detects Lines in deeply nested fragments', async () => {
+    await render(
       <GleamView testID="parent" loading={true}>
         <>
           <>
@@ -782,8 +776,8 @@ describe('GleamView.Line child detection', () => {
     expect(screen.getByTestId('line').props.loading).toBe(true);
   });
 
-  it('detects Lines inside a View wrapper on the first render', () => {
-    render(
+  it('detects Lines inside a View wrapper on the first render', async () => {
+    await render(
       <GleamView testID="parent" loading={true}>
         <View>
           <GleamView.Line testID="line">
@@ -797,12 +791,12 @@ describe('GleamView.Line child detection', () => {
     expect(screen.getByTestId('line').props.loading).toBe(true);
   });
 
-  it('detects Lines inside a custom wrapper via registration', () => {
+  it('detects Lines inside a custom wrapper via registration', async () => {
     function Wrapper({ children }: { children: React.ReactNode }) {
       return <View>{children}</View>;
     }
 
-    render(
+    await render(
       <GleamView testID="parent" loading={true}>
         <Wrapper>
           <GleamView.Line testID="line">
@@ -817,7 +811,7 @@ describe('GleamView.Line child detection', () => {
     expect(screen.getByTestId('line').props.loading).toBe(true);
   });
 
-  it('does not treat Lines owned by a nested GleamView as parent Lines', () => {
+  it('does not treat Lines owned by a nested GleamView as parent Lines', async () => {
     function SkeletonCard({ children }: { children: React.ReactNode }) {
       return (
         <GleamView testID="inner" loading={true}>
@@ -826,7 +820,7 @@ describe('GleamView.Line child detection', () => {
       );
     }
 
-    render(
+    await render(
       <GleamView testID="outer" loading={true}>
         <SkeletonCard>
           <GleamView.Line testID="line">
@@ -842,12 +836,12 @@ describe('GleamView.Line child detection', () => {
     expect(screen.getByTestId('line').props.loading).toBe(true);
   });
 
-  it('does not enter Line mode when a custom wrapper keeps Line children unmounted', () => {
+  it('does not enter Line mode when a custom wrapper keeps Line children unmounted', async () => {
     function Hidden({ children: _children }: { children: React.ReactNode }) {
       return <View />;
     }
 
-    render(
+    await render(
       <GleamView testID="parent" loading={true}>
         <Hidden>
           <GleamView.Line testID="line">
@@ -861,8 +855,8 @@ describe('GleamView.Line child detection', () => {
     expect(screen.queryByTestId('line')).toBeNull();
   });
 
-  it('renders as native GleamView when conditional Line is false', () => {
-    render(
+  it('renders as native GleamView when conditional Line is false', async () => {
+    await render(
       <GleamView testID="parent" loading={true}>
         {false && (
           <GleamView.Line testID="line">
@@ -874,8 +868,8 @@ describe('GleamView.Line child detection', () => {
     expect(screen.getByTestId('parent').props.loading).toBe(true);
   });
 
-  it('handles mixed Line and non-Line children', () => {
-    render(
+  it('handles mixed Line and non-Line children', async () => {
+    await render(
       <GleamView testID="parent" loading={true}>
         <GleamView.Line testID="line">
           <Text>Shimmer</Text>
@@ -888,8 +882,8 @@ describe('GleamView.Line child detection', () => {
     expect(screen.getByText('Static')).toBeTruthy();
   });
 
-  it('handles null children', () => {
-    render(
+  it('handles null children', async () => {
+    await render(
       <GleamView testID="gleam" loading={true}>
         {null}
       </GleamView>
@@ -902,8 +896,8 @@ describe('GleamView.Line child detection', () => {
 // GleamView.Line — composition edge cases
 // ---------------------------------------------------------------------------
 describe('GleamView.Line composition', () => {
-  it('Lines inherit loading=false from parent', () => {
-    render(
+  it('Lines inherit loading=false from parent', async () => {
+    await render(
       <GleamView loading={false}>
         <GleamView.Line testID="line">
           <Text>Content</Text>
@@ -913,8 +907,8 @@ describe('GleamView.Line composition', () => {
     expect(screen.getByTestId('line').props.loading).toBe(false);
   });
 
-  it('Line with no children renders as empty shimmer bar', () => {
-    render(
+  it('Line with no children renders as empty shimmer bar', async () => {
+    await render(
       <GleamView loading={true}>
         <GleamView.Line testID="line" style={{ height: 16 }} />
       </GleamView>
@@ -923,8 +917,8 @@ describe('GleamView.Line composition', () => {
     expect(screen.getByTestId('line').props.loading).toBe(true);
   });
 
-  it('Line renders multiple children', () => {
-    render(
+  it('Line renders multiple children', async () => {
+    await render(
       <GleamView loading={true}>
         <GleamView.Line testID="line">
           <Text>First</Text>
@@ -936,8 +930,8 @@ describe('GleamView.Line composition', () => {
     expect(screen.getByText('Second')).toBeTruthy();
   });
 
-  it('nested GleamView inside a Line works independently', () => {
-    render(
+  it('nested GleamView inside a Line works independently', async () => {
+    await render(
       <GleamView loading={true} speed={800}>
         <GleamView.Line testID="outer-line">
           <GleamView testID="inner" loading={false} speed={400}>
@@ -951,10 +945,10 @@ describe('GleamView.Line composition', () => {
     expect(screen.getByTestId('inner').props.speed).toBe(400);
   });
 
-  it('warns when onTransitionEnd is passed with Lines present', () => {
+  it('warns when onTransitionEnd is passed with Lines present', async () => {
     const spy = jest.spyOn(console, 'warn').mockImplementation();
     const handler = jest.fn();
-    render(
+    await render(
       <GleamView loading={true} onTransitionEnd={handler}>
         <GleamView.Line testID="line">
           <Text>Content</Text>
@@ -970,7 +964,7 @@ describe('GleamView.Line composition', () => {
   it('re-warns after Lines removed and re-added', async () => {
     const spy = jest.spyOn(console, 'warn').mockImplementation();
     const handler = jest.fn();
-    const { rerender } = render(
+    const { rerender } = await render(
       <GleamView loading={true} onTransitionEnd={handler}>
         <GleamView.Line testID="line">
           <Text>Content</Text>
@@ -983,17 +977,15 @@ describe('GleamView.Line composition', () => {
     expect(initialCalls).toBeGreaterThanOrEqual(1);
 
     // Remove Lines → reset warning ref (flush queueMicrotask)
-    await act(async () => {
-      rerender(
-        <GleamView loading={true} onTransitionEnd={handler}>
-          <Text>No lines</Text>
-        </GleamView>
-      );
-    });
+    await rerender(
+      <GleamView loading={true} onTransitionEnd={handler}>
+        <Text>No lines</Text>
+      </GleamView>
+    );
     spy.mockClear();
 
     // Re-add Lines → should warn again (ref was reset)
-    rerender(
+    await rerender(
       <GleamView loading={true} onTransitionEnd={handler}>
         <GleamView.Line testID="line">
           <Text>Content</Text>
@@ -1007,10 +999,10 @@ describe('GleamView.Line composition', () => {
     spy.mockRestore();
   });
 
-  it('parent View does not leak any shimmer props when Lines present', () => {
+  it('parent View does not leak any shimmer props when Lines present', async () => {
     const spy = jest.spyOn(console, 'warn').mockImplementation();
     const handler = jest.fn();
-    render(
+    await render(
       <GleamView
         testID="parent"
         loading={true}
@@ -1052,13 +1044,13 @@ describe('GleamView.Line composition', () => {
 // GleamView.Line — ref stability
 // ---------------------------------------------------------------------------
 describe('GleamView.Line ref stability', () => {
-  it('ref is stable on first render with direct Line children', () => {
+  it('ref is stable on first render with direct Line children', async () => {
     const refCalls: unknown[] = [];
     const refFn = (node: unknown) => {
       refCalls.push(node);
     };
 
-    render(
+    await render(
       <GleamView ref={refFn} loading={true}>
         <GleamView.Line>
           <Text>Content</Text>
@@ -1072,13 +1064,13 @@ describe('GleamView.Line ref stability', () => {
     expect(mountCalls).toHaveLength(1);
   });
 
-  it('ref is stable on first render with Fragment-wrapped Line children', () => {
+  it('ref is stable on first render with Fragment-wrapped Line children', async () => {
     const refCalls: unknown[] = [];
     const refFn = (node: unknown) => {
       refCalls.push(node);
     };
 
-    render(
+    await render(
       <GleamView ref={refFn} loading={true}>
         <>
           <GleamView.Line>
@@ -1093,13 +1085,13 @@ describe('GleamView.Line ref stability', () => {
     expect(mountCalls).toHaveLength(1);
   });
 
-  it('ref is stable on first render with Lines inside a View wrapper', () => {
+  it('ref is stable on first render with Lines inside a View wrapper', async () => {
     const refCalls: unknown[] = [];
     const refFn = (node: unknown) => {
       refCalls.push(node);
     };
 
-    render(
+    await render(
       <GleamView ref={refFn} loading={true}>
         <View>
           <GleamView.Line>
@@ -1118,9 +1110,9 @@ describe('GleamView.Line ref stability', () => {
 // GleamView.Line outside parent
 // ---------------------------------------------------------------------------
 describe('GleamView.Line outside parent', () => {
-  it('renders children as fallback', () => {
+  it('renders children as fallback', async () => {
     const spy = jest.spyOn(console, 'warn').mockImplementation();
-    render(
+    await render(
       <GleamView.Line>
         <Text>Orphan</Text>
       </GleamView.Line>
@@ -1129,9 +1121,9 @@ describe('GleamView.Line outside parent', () => {
     spy.mockRestore();
   });
 
-  it('forwards testID in fallback mode', () => {
+  it('forwards testID in fallback mode', async () => {
     const spy = jest.spyOn(console, 'warn').mockImplementation();
-    render(
+    await render(
       <GleamView.Line testID="orphan-line">
         <Text>Orphan</Text>
       </GleamView.Line>
@@ -1140,9 +1132,9 @@ describe('GleamView.Line outside parent', () => {
     spy.mockRestore();
   });
 
-  it('warns in __DEV__', () => {
+  it('warns in __DEV__', async () => {
     const spy = jest.spyOn(console, 'warn').mockImplementation();
-    render(
+    await render(
       <GleamView.Line>
         <Text>Orphan</Text>
       </GleamView.Line>
@@ -1158,13 +1150,13 @@ describe('GleamView.Line outside parent', () => {
 // Accessibility
 // ---------------------------------------------------------------------------
 describe('accessibility', () => {
-  it('sets accessibilityState.busy while loading', () => {
-    render(<GleamView testID="gleam" loading={true} />);
+  it('sets accessibilityState.busy while loading', async () => {
+    await render(<GleamView testID="gleam" loading={true} />);
     expect(getNativeProps().accessibilityState).toEqual({ busy: true });
   });
 
-  it('merges busy into a custom accessibilityState in Line mode', () => {
-    render(
+  it('merges busy into a custom accessibilityState in Line mode', async () => {
+    await render(
       <GleamView
         testID="gleam"
         loading={true}
@@ -1179,8 +1171,8 @@ describe('accessibility', () => {
     });
   });
 
-  it('preserves existing accessibilityState while loading', () => {
-    render(
+  it('preserves existing accessibilityState while loading', async () => {
+    await render(
       <GleamView
         testID="gleam"
         loading={true}
@@ -1193,13 +1185,13 @@ describe('accessibility', () => {
     });
   });
 
-  it('does not force busy when loading=false', () => {
-    render(<GleamView testID="gleam" loading={false} />);
+  it('does not force busy when loading=false', async () => {
+    await render(<GleamView testID="gleam" loading={false} />);
     expect(getNativeProps().accessibilityState).toBeUndefined();
   });
 
-  it('sets busy on GleamView.Line while loading', () => {
-    render(
+  it('sets busy on GleamView.Line while loading', async () => {
+    await render(
       <GleamView loading={true}>
         <GleamView.Line testID="line">
           <Text>Content</Text>
@@ -1216,10 +1208,10 @@ describe('accessibility', () => {
 // Reduce motion
 // ---------------------------------------------------------------------------
 describe('reduce motion', () => {
-  it('renders a static skeleton instead of the native shimmer', () => {
+  it('renders a static skeleton instead of the native shimmer', async () => {
     mockUseReduceMotion.mockReturnValue(true);
 
-    render(
+    await render(
       <GleamView testID="gleam" loading={true} baseColor="#ABCDEF">
         <Text>Content</Text>
       </GleamView>
@@ -1234,27 +1226,29 @@ describe('reduce motion', () => {
     );
   });
 
-  it('keeps a PlatformColor baseColor in the static skeleton', () => {
+  it('keeps a PlatformColor baseColor in the static skeleton', async () => {
     mockUseReduceMotion.mockReturnValue(true);
     const baseColor = PlatformColor('systemGray5');
-    render(<GleamView testID="gleam" loading={true} baseColor={baseColor} />);
+    await render(
+      <GleamView testID="gleam" loading={true} baseColor={baseColor} />
+    );
     expect(
       StyleSheet.flatten(screen.getByTestId('gleam').props.style)
         .backgroundColor
     ).toEqual(baseColor);
   });
 
-  it('uses native shimmer again when reduce motion is disabled', () => {
+  it('uses native shimmer again when reduce motion is disabled', async () => {
     mockUseReduceMotion.mockReturnValue(false);
 
-    render(<GleamView testID="gleam" loading={true} />);
+    await render(<GleamView testID="gleam" loading={true} />);
     expect(getNativeProps().loading).toBe(true);
   });
 
-  it('renders static GleamView.Line bars when reduce motion is enabled', () => {
+  it('renders static GleamView.Line bars when reduce motion is enabled', async () => {
     mockUseReduceMotion.mockReturnValue(true);
 
-    render(
+    await render(
       <GleamView loading={true} baseColor="#ABCDEF">
         <GleamView.Line testID="line" style={{ height: 20 }}>
           <Text>Content</Text>
@@ -1277,9 +1271,9 @@ describe('reduce motion', () => {
 // DEV warnings
 // ---------------------------------------------------------------------------
 describe('DEV warnings', () => {
-  it('warns when loading is omitted but children are present', () => {
+  it('warns when loading is omitted but children are present', async () => {
     const spy = jest.spyOn(console, 'warn').mockImplementation();
-    render(
+    await render(
       <GleamView testID="gleam">
         <Text>Content</Text>
       </GleamView>

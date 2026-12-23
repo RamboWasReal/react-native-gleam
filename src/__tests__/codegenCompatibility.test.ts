@@ -26,7 +26,7 @@ it('loads the native spec without the newer React Native root exports', () => {
     exports,
     require: (name: string) =>
       name === './codegenCompat'
-        ? { default: codegenNativeComponent }
+        ? { __esModule: true, default: codegenNativeComponent }
         : require(name),
   });
 

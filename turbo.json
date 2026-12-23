@@ -4,38 +4,58 @@
   "globalEnv": ["NODE_ENV"],
   "tasks": {
     "build:android": {
-      "env": ["ANDROID_HOME", "ORG_GRADLE_PROJECT_newArchEnabled"],
+      "env": [
+        "ANDROID_HOME",
+        "GRADLE_OPTS",
+        "ORG_GRADLE_PROJECT_newArchEnabled"
+      ],
       "inputs": [
+        "$TURBO_ROOT$/package.json",
+        "$TURBO_ROOT$/android/**",
+        "!$TURBO_ROOT$/android/build/**",
+        "!$TURBO_ROOT$/android/.gradle/**",
+        "!$TURBO_ROOT$/android/.cxx/**",
+        "$TURBO_ROOT$/src/**",
         "package.json",
-        "android",
-        "!android/build",
-        "src/*.ts",
-        "src/*.tsx",
-        "example/package.json",
-        "example/android",
-        "!example/android/.gradle",
-        "!example/android/build",
-        "!example/android/app/build"
+        "react-native.config.js",
+        "app.json",
+        "index.js",
+        "babel.config.js",
+        "metro.config.js",
+        "src/**",
+        "android/**",
+        "!android/.gradle/**",
+        "!android/build/**",
+        "!android/app/build/**",
+        "!android/app/.cxx/**",
+        "!android/local.properties"
       ],
       "outputs": []
     },
     "build:ios": {
       "env": [
         "RCT_NEW_ARCH_ENABLED",
-        "RCT_REMOVE_LEGACY_ARCH",
         "RCT_USE_RN_DEP",
         "RCT_USE_PREBUILT_RNCORE"
       ],
       "inputs": [
+        "$TURBO_ROOT$/package.json",
+        "$TURBO_ROOT$/*.podspec",
+        "$TURBO_ROOT$/ios/**",
+        "$TURBO_ROOT$/src/**",
         "package.json",
-        "*.podspec",
-        "ios",
-        "src/*.ts",
-        "src/*.tsx",
-        "example/package.json",
-        "example/ios",
-        "!example/ios/build",
-        "!example/ios/Pods"
+        "react-native.config.js",
+        "app.json",
+        "index.js",
+        "babel.config.js",
+        "metro.config.js",
+        "src/**",
+        "Gemfile.lock",
+        "ios/**",
+        "!ios/build/**",
+        "!ios/Pods/**",
+        "!ios/.xcode.env.local",
+        "!ios/**/xcuserdata/**"
       ],
       "outputs": []
     }
