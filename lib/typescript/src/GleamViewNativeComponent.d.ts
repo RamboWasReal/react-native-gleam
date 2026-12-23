@@ -1,5 +1,5 @@
 import type { ColorValue, ViewProps } from 'react-native';
-import { type DirectEventHandler, type Float, type WithDefault } from './codegenCompat';
+import { type DirectEventHandler, type Float, type WithDefault } from './codegenCompat.js';
 export interface NativeProps extends ViewProps {
     /** Toggle shimmer on/off. @default true */
     loading?: WithDefault<boolean, true>;

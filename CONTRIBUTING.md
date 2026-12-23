@@ -11,17 +11,16 @@ This project is a monorepo managed using [Yarn workspaces](https://yarnpkg.com/f
 - The library package in the root directory.
 - An example app in the `example/` directory.
 
-To get started with the project, make sure you have the correct version of [Node.js](https://nodejs.org/) installed. See the [`.nvmrc`](./.nvmrc) file for the version used in this project.
-
-Run `yarn` in the root directory to install the required dependencies for each package:
+Use [Node.js 24 LTS](https://nodejs.org/) as specified in [`.nvmrc`](./.nvmrc). Enable Corepack to use the repository’s Yarn 4.19.0 release, then install the workspace dependencies:
 
 ```sh
-yarn
+corepack enable
+yarn install --immutable
 ```
 
-> Since the project relies on Yarn workspaces, you cannot use [`npm`](https://github.com/npm/cli) for development without manually migrating.
+> Use Yarn for the workspace. The React Native 0.78 compatibility check uses npm for its isolated consumer.
 
-The [example app](/example/) demonstrates usage of the library. You need to run it to test any changes you make.
+The [example app](/example/) runs on React Native 0.89 and demonstrates usage of the library. The library supports React Native 0.78+ and React 19+ with Fabric.
 
 It is configured to use the local version of the library, so any changes you make to the library's source code will be reflected in the example app. Changes to the library's JavaScript code will be reflected in the example app without a rebuild, but native code changes will require a rebuild of the example app.
 
@@ -43,9 +42,13 @@ To run the example app on Android:
 yarn example android
 ```
 
-To run the example app on iOS:
+The iOS example uses CocoaPods. Install the pods from `example/`, then launch the app from the repository root:
 
 ```sh
+cd example
+bundle install
+RCT_USE_RN_DEP=1 RCT_USE_PREBUILT_RNCORE=1 bundle exec pod install --project-directory=ios
+cd ..
 yarn example ios
 ```
 
@@ -75,13 +78,24 @@ To fix formatting errors, run the following:
 yarn lint --fix
 ```
 
+Run the Jest suite with `yarn test`.
 
+When changing packaging or native integration, rebuild the tracked `lib/` output and check the packed library against React Native 0.78 and React 19.0:
+
+```sh
+yarn prepare
+./scripts/check-rn-078.sh
+```
+
+The check installs the tarball in a temporary consumer, parses the shipped native spec with React Native 0.78 Codegen, checks that iOS Codegen registers the component, runs the Babel Codegen transform, and typechecks the public API. CI also passes `--android` to build the React Native 0.78 app with AGP 8. This option requires JDK 17, Android SDK 35, NDK 27.1.12297006, and CMake 3.22.1.
 
 ### Scripts
 
 The `package.json` file contains various scripts for common tasks:
 
-- `yarn`: setup project by installing dependencies.
+- `yarn install --immutable`: install the locked workspace dependencies.
+- `yarn prepare`: regenerate the JavaScript and declaration files in `lib/`.
+- `yarn test`: run the Jest suite.
 - `yarn typecheck`: type-check files with TypeScript.
 - `yarn lint`: lint files with [ESLint](https://eslint.org/).
 - `yarn example start`: start the Metro server for the example app.

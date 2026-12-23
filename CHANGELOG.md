@@ -7,8 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Update the development environment and example app to React Native 0.89.1, Node 24 LTS, Yarn 4.19.0, TypeScript 6.0, and React Native Builder Bob 0.44. The iOS example uses CocoaPods.
+- Use the host app’s Android build plugins with AGP 8 and 9, and verify the packed library with React Native 0.78 and React 19.0 in CI.
+- Migrate the Jest suite to React Native Testing Library 14 and Test Renderer, run it in a dedicated CI job, and pin GitHub Actions to full commit SHAs.
+- Refresh the generated library and dependency lockfiles. The library supports React Native 0.78+ and React 19+ with Fabric.
+
 ### Fixed
 
+- iOS: register `GleamView` as a Fabric component on React Native 0.78 and 0.79, where it was missing from the generated component provider
 - Android: compute shimmer progress in double precision so the animation stays smooth on devices that have been awake for several days
 - iOS: re-resolve `PlatformColor` / `DynamicColorIOS` values when the light/dark appearance changes
 - Reduce Motion: the static skeleton now honors non-string colors such as `PlatformColor` instead of falling back to the default gray
