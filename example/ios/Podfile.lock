@@ -9,7 +9,7 @@ PODS:
     - React-Core-prebuilt
   - fmt (12.1.0):
     - ReactNativeDependencies
-  - Gleam (1.1.1):
+  - Gleam (1.2.0):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2294,7 +2294,7 @@ SPEC CHECKSUMS:
   fast_float: 7c925d1cebf8328d4018d061f49377e9f887e3b4
   FBLazyVector: e64a34cec007e2e5867ee26ec5297ed91d060dda
   fmt: ba0886e864ebb21d14c98b2e12e164b8002f5b93
-  Gleam: 62db887ea754e4b51c0187fbd632d386be0a210a
+  Gleam: f18fee70cac81403fd7950541c3ad990078b6624
   glog: 3cf7cb46f743c4bc758ae3e6d9c15bd1b4cfd6d4
   hermes-engine: 319297c29f3f1ae72ab9c015de2a23b212be4cc2
   RCT-Folly: 82921e585c0400eda46fac1068297aa9dfb035e4

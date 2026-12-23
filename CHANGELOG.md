@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-23
+
 ### Added
 
 - iOS: ship a `Package.swift` so apps that use Swift Package Manager (the default for new React Native 0.89 projects) can autolink the library. CocoaPods is still supported.
@@ -131,7 +133,8 @@ First stable release.
 - The shimmer overlay supports uniform `borderRadius` only — per-corner radii are not applied to the shimmer
 - When `GleamView.Line` children are present, the parent renders as a plain `View`. Use `onTransitionEnd` on individual lines, not the parent.
 
-[Unreleased]: https://github.com/RamboWasReal/react-native-gleam/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/RamboWasReal/react-native-gleam/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/RamboWasReal/react-native-gleam/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/RamboWasReal/react-native-gleam/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/RamboWasReal/react-native-gleam/compare/v1.0.6...v1.1.0
 [1.0.6]: https://github.com/RamboWasReal/react-native-gleam/compare/v1.0.5...v1.0.6
