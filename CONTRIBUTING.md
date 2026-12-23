@@ -52,6 +52,14 @@ cd ..
 yarn example ios
 ```
 
+The library also ships a `Package.swift` for apps that use Swift Package Manager. CI converts the example to SwiftPM and builds it. To try it locally, use a separate checkout because this command removes CocoaPods from the Xcode project:
+
+```sh
+cd example
+bundle install
+bundle exec yarn react-native spm add --deintegrate --yes
+```
+
 To confirm that the app is running with the new architecture, you can check the Metro logs for a message like this:
 
 ```sh

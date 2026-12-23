@@ -20,7 +20,12 @@ npm install react-native-gleam
 
 ### Bare React Native
 
-Run `pod install` in your `ios/` directory. Android requires no additional setup — autolinking and codegen handle everything.
+On iOS, the library works with both CocoaPods and Swift Package Manager:
+
+- **CocoaPods**: run `pod install` in your `ios/` directory.
+- **Swift Package Manager** (React Native 0.89+): nothing to run. `run-ios` and `build-ios` sync native packages before they build.
+
+Android requires no additional setup — autolinking and codegen handle everything.
 
 ### Expo
 
@@ -169,7 +174,7 @@ GleamTransition.Collapse  // 'collapse' — shimmer collapses vertically then ho
 
 - React **19+**
 - React Native **0.78+** (New Architecture / Fabric)
-- iOS 15+
+- iOS 15.1+
 - Android SDK 24+
 
 This library requires the New Architecture (Fabric). It does not support the old architecture (Paper).

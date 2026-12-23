@@ -41,6 +41,7 @@
       "inputs": [
         "$TURBO_ROOT$/package.json",
         "$TURBO_ROOT$/*.podspec",
+        "$TURBO_ROOT$/Package.swift",
         "$TURBO_ROOT$/ios/**",
         "$TURBO_ROOT$/src/**",
         "package.json",

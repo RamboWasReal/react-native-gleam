@@ -18,6 +18,7 @@
     "android",
     "ios",
     "*.podspec",
+    "Package.swift",
     "!ios/build",
     "!android/build",
     "!android/gradle",
@@ -135,6 +136,9 @@
         }
       }
     }
+  },
+  "swiftpmConfig": {
+    "name": "Gleam"
   },
   "prettier": {
     "quoteProps": "consistent",

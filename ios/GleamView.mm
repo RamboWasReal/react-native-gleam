@@ -8,8 +8,6 @@
 #import <react/renderer/components/GleamViewSpec/Props.h>
 #import <react/renderer/components/GleamViewSpec/RCTComponentViewHelpers.h>
 
-#import "RCTFabricComponentsPlugins.h"
-
 using namespace facebook::react;
 
 typedef NS_ENUM(NSInteger, GleamDirection) {
