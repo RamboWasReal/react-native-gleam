@@ -56,6 +56,7 @@ The library also ships a `Package.swift` for apps that use Swift Package Manager
 
 ```sh
 cd example
+bundle install
 bundle exec yarn react-native spm add --deintegrate --yes
 ```
 

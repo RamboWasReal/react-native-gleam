@@ -174,7 +174,7 @@ GleamTransition.Collapse  // 'collapse' — shimmer collapses vertically then ho
 
 - React **19+**
 - React Native **0.78+** (New Architecture / Fabric)
-- iOS 15+
+- iOS 15.1+
 - Android SDK 24+
 
 This library requires the New Architecture (Fabric). It does not support the old architecture (Paper).
