@@ -87,7 +87,7 @@ yarn prepare
 ./scripts/check-rn-078.sh
 ```
 
-The check installs the tarball in a temporary consumer, parses the shipped native spec with React Native 0.78 Codegen, runs the Babel Codegen transform, and typechecks the public API. CI also passes `--android` to build the React Native 0.78 app with AGP 8. This option requires JDK 17, Android SDK 35, NDK 27.1.12297006, and CMake 3.22.1.
+The check installs the tarball in a temporary consumer, parses the shipped native spec with React Native 0.78 Codegen, checks that iOS Codegen registers the component, runs the Babel Codegen transform, and typechecks the public API. CI also passes `--android` to build the React Native 0.78 app with AGP 8. This option requires JDK 17, Android SDK 35, NDK 27.1.12297006, and CMake 3.22.1.
 
 ### Scripts
 

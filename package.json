@@ -126,6 +126,9 @@
       "javaPackageName": "com.gleam"
     },
     "ios": {
+      "componentProvider": {
+        "GleamView": "GleamView"
+      },
       "components": {
         "GleamView": {
           "className": "GleamView"

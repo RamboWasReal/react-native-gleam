@@ -40,6 +40,13 @@ assert.doesNotMatch(code, /codegenNativeComponent/);
 console.log('React Native 0.78 Babel generated the GleamView view config');
 NODE
 
+node node_modules/react-native/scripts/generate-codegen-artifacts.js -p . -t ios -o ios-codegen > ios-codegen.log 2>&1 \
+  || { cat ios-codegen.log; exit 1; }
+provider="$(find ios-codegen -name RCTThirdPartyComponentsProvider.mm)"
+grep -q '@"GleamView": NSClassFromString(@"GleamView")' "$provider" \
+  || { echo 'GleamView is not registered as a Fabric component on iOS' >&2; exit 1; }
+printf 'React Native 0.78 iOS Codegen registered GleamView\n'
+
 cat > consumer.tsx <<'EOF_TS'
 import { PlatformColor, Text } from 'react-native';
 import { GleamView, GleamDirection, type GleamViewProps } from 'react-native-gleam';

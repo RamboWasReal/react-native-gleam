@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- iOS: register `GleamView` as a Fabric component on React Native 0.78 and 0.79, where it was missing from the generated component provider
 - Android: compute shimmer progress in double precision so the animation stays smooth on devices that have been awake for several days
 - iOS: re-resolve `PlatformColor` / `DynamicColorIOS` values when the light/dark appearance changes
 - Reduce Motion: the static skeleton now honors non-string colors such as `PlatformColor` instead of falling back to the default gray
