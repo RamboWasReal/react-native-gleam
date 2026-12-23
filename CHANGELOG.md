@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Android: compute shimmer progress in double precision so the animation stays smooth on devices that have been awake for several days
+- iOS: re-resolve `PlatformColor` / `DynamicColorIOS` values when the light/dark appearance changes
+- Reduce Motion: the static skeleton now honors non-string colors such as `PlatformColor` instead of falling back to the default gray
+- Accessibility: keep `accessibilityState.busy` when a custom `accessibilityState` is passed to a `GleamView` with `GleamView.Line` children
+
 ## [1.1.1] - 2026-11-05
 
 ### Fixed

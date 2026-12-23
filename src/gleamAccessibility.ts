@@ -9,11 +9,8 @@ export const gleamStyles = StyleSheet.create({
   },
 });
 
-export function resolveBaseColor(baseColor?: ColorValue): string {
-  if (typeof baseColor === 'string') {
-    return baseColor;
-  }
-  return DEFAULT_BASE_COLOR;
+export function resolveBaseColor(baseColor?: ColorValue): ColorValue {
+  return baseColor ?? DEFAULT_BASE_COLOR;
 }
 
 export function gleamAccessibilityState(
