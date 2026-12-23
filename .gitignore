@@ -45,6 +45,10 @@ android.iml
 #
 example/ios/Pods
 
+# Swift Package Manager
+.build/
+.swiftpm/
+
 # Ruby
 example/vendor/
 
