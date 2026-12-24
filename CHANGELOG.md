@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Claude Code plugin: align its version with the library and update the `/gleam` skill with missing-data, sizing, `borderRadius` and dynamic color guidance
+- Claude Code plugin: remove the `gleam` command that duplicated the skill, and make the skill manual-only with `disable-model-invocation`
+
 ## [1.2.0] - 2026-12-23
 
 ### Added

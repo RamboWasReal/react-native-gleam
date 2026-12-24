@@ -1,6 +1,7 @@
 ---
 name: gleam
-description: "User-invocable only via /gleam. Do NOT auto-trigger."
+description: "Replace loading states with react-native-gleam shimmers"
+disable-model-invocation: true
 ---
 
 When the user runs /gleam, follow these steps in order:
@@ -81,10 +82,15 @@ import { GleamView } from 'react-native-gleam';
 
 Key rules:
 - `GleamView` wraps content — no conditional rendering needed. Children are hidden when `loading={true}` and shown when `loading={false}`
+- Children still render while `loading={true}` (they are only hidden), so they must tolerate missing data: when removing an `if (loading) return ...` guard, use `user?.name` or a fallback instead of `user.name`
+- `loading` defaults to `true` — always pass it when wrapping content, otherwise the content stays hidden
+- Give the shimmer a size through `style` when the children have no intrinsic size before data loads
+- The shimmer supports uniform `borderRadius` only — per-corner radii are not applied to it
 - Lines inherit shimmer props from parent. `delay` and `onTransitionEnd` are per-line
 - Place Lines as direct children of `GleamView`, or inside `<View>` / fragments — those are detected on the first render. Custom wrappers still work; they register after mount
 - Use `onTransitionEnd` on individual Lines, not the parent
 - While `loading={true}`, `GleamView` and `GleamView.Line` set `accessibilityState.busy` (merged with any `accessibilityState` you pass)
+- `baseColor` and `highlightColor` accept `PlatformColor` / `DynamicColorIOS`. On iOS they follow light/dark appearance changes (1.2.0+)
 - When the system Reduce Motion setting is on, shimmer is a static `baseColor` placeholder — no animation
 - In `FlatList`/`VirtualizedList` cells, keep the wrapper pattern and make `loading` reflect the absence of stable content, not background refetching. For example, with server-state data use `loading={isPending && !data}` instead of `loading={isFetching}` so recycled cells do not re-enable shimmer over already loaded content.
 - When adding or debugging list usage, validate with the example app's `FlatList recycling` section by scrolling enough to recycle cells, toggling loading, and confirming loaded content remains visible after cells reattach.
