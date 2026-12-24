@@ -191,9 +191,8 @@ jobs:
           path: |
             example/ios/Pods
             ~/.cocoapods
+          # No restore-keys: Pods from another lockfile make `pod install` fail.
           key: ${{ runner.os }}-pods-${{ hashFiles('example/ios/Podfile.lock', 'example/Gemfile.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-pods-
 
       - name: Install cocoapods
         if: env.turbo_cache_hit != 1
